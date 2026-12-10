@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="計算兩個日期相差幾天，或把某個日期加上、減去指定天數。">
+  <title>日期天數計算器</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; color: #2c3138; background: #f4f5f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 18px; }
+    main { width: min(100%, 880px); margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 1.85rem; } .intro { color: #667085; margin: 0 0 24px; }
+    section { padding: clamp(20px, 4vw, 30px); background: #fff; border: 1px solid #e4e7ec; border-radius: 18px; box-shadow: 0 14px 44px #1018280d; margin-bottom: 20px; }
+    h2 { margin: 0 0 4px; font-size: 1.2rem; } .hint { color: #667085; font-size: .92rem; margin: 0 0 18px; }
+    .field { margin: 14px 0; }
+    label { display: block; font-weight: 650; margin-bottom: 7px; }
+    input { width: 100%; padding: 12px 13px; border: 1px solid #d0d5dd; border-radius: 10px; font: inherit; font-size: 1.02rem; }
+    input:focus { outline: 3px solid #c7d7fe; border-color: #4459c8; }
+    .row { display: flex; flex-wrap: wrap; gap: 14px; } .row .field { flex: 1 1 190px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    button { padding: 12px 18px; border: 0; border-radius: 10px; background: #3d51b4; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: #30419a; } button.ghost { background: #eef1fb; color: #2f3d86; } button.ghost:hover { background: #e0e5f8; }
+    .result { margin-top: 18px; padding: 16px; border-radius: 12px; background: #f7f8fc; min-height: 66px; }
+    .result h3 { margin: 0 0 8px; font-size: 1.02rem; } .result p { margin: 6px 0; } .big { font-weight: 800; font-size: 1.3rem; } .alert { color: #a02020; }
+    footer { color: #667085; font-size: .88rem; text-align: center; padding-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>日期天數計算器</h1>
+    <p class="intro">算兩個日期之間隔了幾天，或把某個日期加上、減去幾天。</p>
+
+    <section>
+      <h2>兩個日期相差幾天</h2>
+      <p class="hint">常用於假期倒數、專案期限或紀念日。</p>
+      <form id="diff-form">
+        <div class="row">
+          <div class="field">
+            <label for="diff-from">起始日期</label>
+            <input id="diff-from" type="date" required>
+          </div>
+          <div class="field">
+            <label for="diff-to">結束日期</label>
+            <input id="diff-to" type="date" required>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit">計算相差天數</button>
+          <button id="diff-today" class="ghost" type="button">結束日期設為今天</button>
+        </div>
+      </form>
+      <div class="result" id="diff-result" aria-live="polite"><p>選擇兩個日期後按「計算相差天數」。</p></div>
+    </section>
+
+    <section>
+      <h2>日期加減天數</h2>
+      <p class="hint">想知道 30 天後、90 天前是哪一天，就填這裡。</p>
+      <form id="shift-form">
+        <div class="row">
+          <div class="field">
+            <label for="shift-base">基準日期</label>
+            <input id="shift-base" type="date" required>
+          </div>
+          <div class="field">
+            <label for="shift-days">要加上的天數（可填負數）</label>
+            <input id="shift-days" type="number" step="1" value="30" required>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit">計算結果日期</button>
+          <button id="shift-today" class="ghost" type="button">基準日期設為今天</button>
+        </div>
+      </form>
+      <div class="result" id="shift-result" aria-live="polite"><p>填好基準日期與天數後按「計算結果日期」。</p></div>
+    </section>
+
+    <footer>免安裝、離線可用，所有計算都在你的瀏覽器完成。</footer>
+  </main>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
